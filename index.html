@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜Shopify × LINE 連携設計 - 東村山不敗 様</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213B;
+    --navy-deep:#0A1527;
+    --shopify:#8FC63E;
+    --line:#06C755;
+    --gold:#C9A227;
+    --paper:#F4F1E8;
+    --ink:#1B1B1B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Shippori Antique B1 One','Zen Kaku Gothic New',sans-serif;
+    letter-spacing:.04em;
+  }
+  a{color:inherit;}
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(143,198,62,0.18), transparent 45%),
+      radial-gradient(circle at 82% 78%, rgba(6,199,85,0.18), transparent 45%),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, #16294A 100%);
+    color:var(--paper);
+    padding:120px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px; right:-120px;
+    width:420px; height:420px;
+    border-radius:50%;
+    border:2px dashed rgba(201,162,39,0.4);
+    animation:spin 40s linear infinite;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-160px; left:-100px;
+    width:360px; height:360px;
+    border-radius:50%;
+    border:1.5px dashed rgba(143,198,62,0.3);
+    animation:spin 50s linear infinite reverse;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .kairos-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.2em;
+    padding:7px 16px;
+    border:1px solid rgba(244,241,232,0.4);
+    border-radius:999px;
+    margin-bottom:34px;
+    position:relative; z-index:2;
+  }
+  .kairos-badge span.dot{
+    width:7px;height:7px;border-radius:50%;
+    background:linear-gradient(90deg,var(--shopify),var(--line));
+    display:inline-block;
+  }
+  .hero h1{
+    position:relative; z-index:2;
+    font-size:clamp(32px,5.2vw,58px);
+    line-height:1.45;
+    margin-bottom:26px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(90deg,var(--shopify),var(--line) 70%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    position:relative; z-index:2;
+    font-size:clamp(14px,1.6vw,17px);
+    color:rgba(244,241,232,0.78);
+    max-width:560px;
+    font-weight:300;
+  }
+
+  .loop-diagram{
+    position:relative; z-index:2;
+    margin-top:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .node{
+    width:118px;height:118px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    font-size:12px;
+    letter-spacing:.08em;
+    font-weight:700;
+    box-shadow:0 0 0 1px rgba(244,241,232,0.15), 0 20px 40px rgba(0,0,0,0.35);
+    backdrop-filter:blur(2px);
+  }
+  .node.shopify{ background:radial-gradient(circle at 30% 30%, rgba(143,198,62,0.35), rgba(143,198,62,0.06)); border:1px solid rgba(143,198,62,0.6); }
+  .node.line{ background:radial-gradient(circle at 30% 30%, rgba(6,199,85,0.35), rgba(6,199,85,0.06)); border:1px solid rgba(6,199,85,0.6); }
+  .node .big{ font-size:20px; margin-bottom:2px; }
+  .arrow-loop{
+    position:relative;
+    width:72px; height:2px;
+    background:linear-gradient(90deg, var(--shopify), var(--line));
+  }
+  .arrow-loop::after{
+    content:"";
+    position:absolute; right:-2px; top:-4px;
+    width:10px;height:10px;
+    border-right:2px solid var(--line);
+    border-top:2px solid var(--line);
+    transform:rotate(45deg);
+  }
+  .loop-caption{
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    letter-spacing:.3em;
+    color:rgba(244,241,232,0.5);
+    position:relative;z-index:2;
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section{ padding:96px 0; position:relative; }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.25em;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .sec-title{
+    font-size:clamp(24px,3.4vw,36px);
+    margin-bottom:28px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .understand .sec-title{ color:var(--paper); }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .quote-block{
+    border-left:3px solid var(--gold);
+    padding-left:24px;
+    font-size:15px;
+    color:rgba(244,241,232,0.8);
+    font-weight:300;
+  }
+  .leak-visual{
+    position:relative;
+    height:260px;
+    border-radius:18px;
+    background:linear-gradient(135deg, #1B1B1B 0%, #23314C 100%);
+    overflow:hidden;
+    border:1px solid rgba(201,162,39,0.25);
+  }
+  .leak-line{
+    position:absolute; left:10%; top:50%;
+    width:80%; height:2px;
+    background:repeating-linear-gradient(90deg, rgba(244,241,232,0.5) 0 8px, transparent 8px 16px);
+  }
+  .leak-point{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:14px;height:14px;border-radius:50%;
+  }
+  .leak-point.start{ left:9%; background:var(--shopify); box-shadow:0 0 16px var(--shopify); }
+  .leak-point.end{ right:9%; background:var(--line); box-shadow:0 0 16px var(--line); opacity:.3; }
+  .leak-gap{
+    position:absolute; left:46%; top:38%;
+    font-size:11px; letter-spacing:.15em; color:var(--gold);
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .values{ background:var(--paper); }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .vcard{
+    background:#fff;
+    border:1px solid rgba(18,33,59,0.08);
+    border-radius:16px;
+    padding:30px 26px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .vcard:hover{ transform:translateY(-6px); box-shadow:0 18px 32px rgba(18,33,59,0.1); }
+  .vcard .num{
+    font-family:'Shippori Antique B1 One',sans-serif;
+    font-size:38px;
+    color:transparent;
+    -webkit-text-stroke:1.4px var(--navy);
+    margin-bottom:14px;
+    display:block;
+  }
+  .vcard h3{
+    font-size:17px;
+    margin-bottom:10px;
+    color:var(--navy);
+  }
+  .vcard p{
+    font-size:13.5px;
+    color:#444;
+    font-weight:300;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--paper);
+  }
+  .schedule .sec-title{ color:var(--paper); }
+  .timeline{
+    position:relative;
+    margin-top:50px;
+    padding-left:20px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute; left:20px; top:6px; bottom:6px;
+    width:2px;
+    background:linear-gradient(180deg, var(--shopify), var(--line));
+  }
+  .t-item{
+    position:relative;
+    padding:0 0 42px 48px;
+  }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:"";
+    position:absolute; left:14px; top:4px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px rgba(201,162,39,0.2);
+  }
+  .t-item .day{
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .t-item h3{ font-size:16px; margin-bottom:6px; }
+  .t-item p{ font-size:13px; color:rgba(244,241,232,0.7); font-weight:300; }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,0.14), transparent 50%),
+      var(--ink);
+    color:var(--paper);
+    text-align:center;
+    padding:110px 0;
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,42px);
+    margin-bottom:18px;
+  }
+  .closing h2 .mark{
+    color:var(--gold);
+  }
+  .closing p{
+    color:rgba(244,241,232,0.7);
+    font-size:14px;
+    max-width:520px;
+    margin:0 auto 44px;
+    font-weight:300;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 48px;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--shopify), var(--line));
+    color:#0A1527;
+    font-weight:700;
+    text-decoration:none;
+    letter-spacing:.08em;
+    font-size:14px;
+    box-shadow:0 18px 40px rgba(6,199,85,0.25);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{ transform:translateY(-3px); }
+  .closing .foot-note{
+    margin-top:28px;
+    font-size:11px;
+    letter-spacing:.2em;
+    color:rgba(244,241,232,0.4);
+  }
+
+  .sig{
+    text-align:center;
+    padding:30px 0;
+    font-size:11px;
+    letter-spacing:.3em;
+    color:#999;
+    background:var(--paper);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:860px){
+    .understand-grid{ grid-template-columns:1fr; }
+    .value-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .hero{ padding:90px 0 70px; }
+    .value-grid{ grid-template-columns:1fr; }
+    .loop-diagram{ gap:14px; }
+    .arrow-loop{ width:36px; }
+    .node{ width:96px; height:96px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="kairos-badge"><span class="dot"></span>Kairos からの初期設定ご提案 / 東村山不敗 様</div>
+    <h1>一度つかんだお客様を、<br><span class="accent">二度と逃さない</span>導線を。</h1>
+    <p class="lead">Shopifyで獲得した出会いを、LINEという“もう一つの接点”で離さない。カゴ落ち・発送通知・リピート導線まで、途切れない顧客体験をKairosが設計・実装します。</p>
+
+    <div class="loop-diagram">
+      <div class="node shopify"><span class="big">S</span>Shopify</div>
+      <div class="arrow-loop"></div>
+      <div class="node line"><span class="big">L</span>LINE公式</div>
+    </div>
+    <div class="loop-caption">CONNECT ・ AUTOMATE ・ NEVER LOSE</div>
+  </div>
+</header>
+
+<section class="understand">
+  <div class="container understand-grid">
+    <div>
+      <span class="tag">WE UNDERSTAND</span>
+      <h2 class="sec-title">注文完了で、<br>接点が途切れていませんか。</h2>
+      <div class="quote-block">
+        広告費をかけて獲得した新規のお客様が、注文完了画面を最後にそのまま離脱してしまう。<br><br>
+        せっかく開設したLINE公式アカウントも、友だち追加の導線や自動配信の仕組みが整っていなければ「ただ存在するだけ」の状態になりかねません。<br><br>
+        今回のご依頼は単なるアプリ連携ではなく、<b>「購入→友だち追加→再購入」という一つの流れ</b>を止めずに設計し直す仕事だと、私たちは理解しています。
+      </div>
+    </div>
+    <div class="leak-visual">
+      <div class="leak-line"></div>
+      <div class="leak-point start"></div>
+      <div class="leak-gap">⚠ 接点の断絶</div>
+      <div class="leak-point end"></div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container">
+    <span class="tag">WHAT KAIROS BRINGS</span>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+    <div class="value-grid">
+      <div class="vcard">
+        <span class="num">01</span>
+        <h3>連携アプリの選定〜初期設定</h3>
+        <p>CRM PLUS on LINE／ソーシャルPLUS／Lステップなど、貴社の運用体制・予算に合わせて最適なツールをご提案し、導入まで一気通貫で対応します。</p>
+      </div>
+      <div class="vcard">
+        <span class="num">02</span>
+        <h3>友だち追加導線の設置</h3>
+        <p>ポップアップ・バナー・サンクスページなど、離脱されやすいポイントを押さえた上で、自然に友だち追加へ誘導する導線を構築します。</p>
+      </div>
+      <div class="vcard">
+        <span class="num">03</span>
+        <h3>自動配信シナリオ構築</h3>
+        <p>あいさつ配信・クーポン・カゴ落ちリマインド・注文完了／発送通知まで、人の手を介さず動く仕組みを設計します。</p>
+      </div>
+      <div class="vcard">
+        <span class="num">04</span>
+        <h3>リッチメニュー実装</h3>
+        <p>支給データの実装はもちろん、簡単なバナー・メニュー画像の制作もご相談可能。見た目と機能の両方を整えます。</p>
+      </div>
+      <div class="vcard">
+        <span class="num">05</span>
+        <h3>検証とマニュアル化</h3>
+        <p>テスト環境・本番環境での動作確認を行った上で、社内の方でも運用できる簡易マニュアルを作成し、引き継ぎまで責任を持って対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="container">
+    <span class="tag">HOW WE WORK</span>
+    <h2 class="sec-title">契約〜納品まで、最短2週間の進め方</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="day">DAY 1-2</div>
+        <h3>ヒアリング・アプリ選定</h3>
+        <p>現状のShopify構築状況・LINE公式アカウントの設定状況を確認し、要件に合う連携アプリをご提案します。</p>
+      </div>
+      <div class="t-item">
+        <div class="day">DAY 3-7</div>
+        <h3>連携設定・導線設置</h3>
+        <p>アプリ導入、友だち追加導線（ポップアップ／バナー／サンクスページ）の実装を進めます。</p>
+      </div>
+      <div class="t-item">
+        <div class="day">DAY 8-11</div>
+        <h3>配信シナリオ・リッチメニュー構築</h3>
+        <p>あいさつ・クーポン・カゴ落ち・発送通知の各シナリオを設定し、リッチメニューを実装します。</p>
+      </div>
+      <div class="t-item">
+        <div class="day">DAY 12-13</div>
+        <h3>テスト環境での動作確認</h3>
+        <p>実際の購入・カゴ落ちフローを想定したテストを行い、不備があれば即座に調整します。</p>
+      </div>
+      <div class="t-item">
+        <div class="day">DAY 14</div>
+        <h3>本番切り替え・マニュアル納品</h3>
+        <p>本番環境への反映と最終確認を行い、簡易マニュアルとともに納品・引き継ぎを行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container">
+    <h2>不敗の導線を、<span class="mark">一緒に</span>築きましょう。</h2>
+    <p>ShopifyとLINEの間にある“見えない断絶”を、仕組みでつなぎます。まずは現状の構成を伺うところから始めさせてください。</p>
+    <a href="#" class="cta-btn">クラウドワークスよりメッセージをお送りください</a>
+    <div class="foot-note">KAIROS — WEB制作・システム開発チーム</div>
+  </div>
+</section>
+
+<div class="sig">PROPOSAL FOR 東村山不敗 ｜ BY KAIROS</div>
+
+</body>
+</html>
